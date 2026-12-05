@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const context = vm.createContext({});
-vm.runInContext(fs.readFileSync(path.join(__dirname, 'diagram.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../src/diagram/diagram.js'), 'utf8'), context);
 
 test('SVG animation respects both user pause and reduced motion', () => {
   const calls = [];
@@ -20,6 +20,6 @@ test('SVG animation respects both user pause and reduced motion', () => {
 });
 
 test('reduced motion disables scene CSS animations and transitions', () => {
-  const css = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../src/styles/style.css'), 'utf8');
   assert.ok(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?#scene\s+\*[\s\S]*?animation:\s*none\s*!important[\s\S]*?transition:\s*none\s*!important/.test(css));
 });

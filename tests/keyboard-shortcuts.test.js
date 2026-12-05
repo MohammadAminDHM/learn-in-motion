@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const context = vm.createContext({});
-vm.runInContext(fs.readFileSync(path.join(__dirname, 'keyboard-shortcuts.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../src/ui/keyboard-shortcuts.js'), 'utf8'), context);
 
 function event(target, extra = {}) {
   return { target, defaultPrevented: false, isComposing: false, ...extra };

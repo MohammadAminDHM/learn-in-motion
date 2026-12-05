@@ -49,7 +49,12 @@ fork:{points:[[125,266],[345,266],[610,130],[610,385],[855,266]],edges:[[0,1],[1
 hub:{points:[[125,266],[345,266],[555,266],[815,135],[815,385]],edges:[[0,1],[1,2],[2,3],[2,4]]},
 loop:{points:[[155,295],[365,150],[610,150],[825,295],[500,385]],edges:[[0,1],[1,2],[2,3],[3,4],[4,0]]}
 };
-function sceneProfileLayout(lesson){const profile=sceneProfiles[lesson.title];if(!profile)return null;const pattern=scenePatterns[profile[0]],nodes=profile.slice(1).map((value,i)=>{const [label,shape]=value.split(':'),[x,y]=pattern.points[i];return [label.toLowerCase().replace(/[^a-z0-9]+/g,'-'),x,y,shape,label]});return {kind:profile[0],nodes,edges:pattern.edges.map(([a,b])=>[nodes[a][0],nodes[b][0]]),fallback:['Load Balancing','Stateless Services','Redundancy & Failover','Content Delivery Networks'].includes(lesson.title)}}
+const platformScenePoints={
+  'p4-llmops-rag':[[125,300],[310,180],[505,150],[690,285],[865,200]],
+  'p4-llmops-vllm':[[125,300],[300,210],[485,120],[670,210],[865,300]],
+  'p2-mlops-dvc':[[125,170],[310,290],[500,180],[690,155],[865,285]]
+};
+function sceneProfileLayout(lesson){const profile=sceneProfiles[lesson.title];if(!profile)return null;const pattern=scenePatterns[profile[0]],points=platformScenePoints[lesson.platformTopic?.topic_id]||(lesson.platformTopic&&profile[0]==='chain'?[[125,280],[305,180],[485,290],[665,180],[845,280]]:pattern.points),nodes=profile.slice(1).map((value,i)=>{const [label,shape]=value.split(':'),[x,y]=points[i];return [label.toLowerCase().replace(/[^a-z0-9]+/g,'-'),x,y,shape,label]});return {kind:profile[0],nodes,edges:pattern.edges.map(([a,b])=>[nodes[a][0],nodes[b][0]]),fallback:['Load Balancing','Stateless Services','Redundancy & Failover','Content Delivery Networks'].includes(lesson.title)}}
 const sceneFailureTargets={
 'HTTP Methods, Status Codes & Headers':3,'Runtime & Event Loop':1,'API Contracts & OpenAPI':1,'REST, RPC & GraphQL':2,'Validation & Error Design':0,'Idempotency & Duplicate Requests':3,
 'Vertical vs Horizontal Scaling':2,'Load Balancing':2,'Stateless Services':2,'Caching':2,'Content Delivery Networks':2,

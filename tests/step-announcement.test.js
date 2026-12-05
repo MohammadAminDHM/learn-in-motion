@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 
 const context = vm.createContext({});
-vm.runInContext(fs.readFileSync(path.join(__dirname, 'step-announcement.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../src/ui/step-announcement.js'), 'utf8'), context);
 
 test('announces genuine step and lesson changes, not initial or repeated renders', () => {
   const region = { textContent: '' };
@@ -22,6 +22,6 @@ test('announces genuine step and lesson changes, not initial or repeated renders
 });
 
 test('provides an initially empty polite live region', () => {
-  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '../course.html'), 'utf8');
   assert.match(html, /id="stepAnnouncement"[^>]*aria-live="polite"[^>]*><\/div>/);
 });

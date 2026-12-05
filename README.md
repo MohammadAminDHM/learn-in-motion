@@ -9,6 +9,7 @@ An interactive, English language guide to backend concepts, from fundamentals to
 - 54 lessons across 10 chapters, with beginner, intermediate, and advanced labels
 - Step-by-step isometric diagrams and concise explanations
 - Interactive traffic, failure, replay, and pause controls
+- Rearrange diagram components with a mouse, touch, or keyboard, and reset their positions
 - Searchable course navigation and local progress tracking
 - Responsive layout and light/dark themes
 
@@ -23,6 +24,17 @@ python3 -m http.server 4173
 ```
 
 Then open `http://localhost:4173`.
+
+## Project structure
+
+- `index.html` is the static entry point. It loads the scripts in dependency order.
+- `src/course/` contains the curriculum and lesson details.
+- `src/diagram/` contains scene definitions, SVG rendering, and component arrangement.
+- `src/ui/` contains course state, navigation, shortcuts, and announcements.
+- `src/styles/` contains the site stylesheet and both palettes.
+- `tests/` contains the Node test suite.
+
+Run the suite from the repository root with `node --test`.
 
 ## Deployment
 
