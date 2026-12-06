@@ -525,7 +525,9 @@ button, input, code, pre { font-family: inherit; }
 .metrics span { color: var(--muted); font-size: .57rem; }
 .metrics strong, .metrics strong span { color: var(--ink); font-size: .65rem; overflow-wrap: anywhere; }
 .workspace[aria-label="Illustrative platform engineering diagram"] .metrics strong,
-.workspace[aria-label="Illustrative platform engineering diagram"] #requestText {
+.workspace[aria-label="Illustrative platform engineering diagram"] #requestText,
+.workspace[aria-label="Illustrative frontend engineering diagram"] .metrics strong,
+.workspace[aria-label="Illustrative frontend engineering diagram"] #requestText {
   white-space: normal;
   overflow: visible;
   overflow-wrap: anywhere;

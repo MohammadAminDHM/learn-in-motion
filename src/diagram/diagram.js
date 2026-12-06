@@ -168,7 +168,7 @@ const visibleNodes=nodes.filter(n=>visibleIds.has(n[0]));
 const availableEdges=edges.map((edge,i)=>({edge,i})).filter(({edge})=>visibleIds.has(edge[0])&&visibleIds.has(edge[1]));
 const journeyActive=[-1,1,3,4,5,6,7,9];
 let activeIndex=layout.kind==='journey'&&lesson.title==='How a Request Travels'?journeyActive[Math.min(step,7)]:(availableEdges.length?availableEdges[Math.min(availableEdges.length-1,Math.max(0,step-1))].i:-1);
-const failureActive=scenario||(!lesson.platformTopic&&step===5&&layout.kind!=='journey');
+const failureActive=scenario||(!lesson.platformTopic&&!lesson.frontendTopic&&step===5&&layout.kind!=='journey');
 const failedNode=failureActive?(nodes[sceneFailureTargets[lesson.title]??Math.max(0,nodes.length-1)]?.[0]||null):null;
 if(failureActive&&failedNode){const target=availableEdges.find(({edge})=>edge[1]===failedNode);if(target)activeIndex=target.i}
 const activeEdge=activeIndex>=0?edges[activeIndex]:null;
