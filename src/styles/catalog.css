@@ -5,11 +5,12 @@
 .catalog h1 em{color:#589562;font-weight:400}
 .catalog-intro p,.profile-hero p{max-width:600px;color:var(--muted);font-size:15px;line-height:1.8}
 .catalog-section{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
-.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .catalog-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
 .catalog-card:hover{transform:translateY(-4px);border-color:#8faf93}
 .course-art{height:135px;margin:22px 0;display:flex;align-items:center;justify-content:center;gap:16px;border-radius:8px;background:#e9f1df;color:#699473;font-size:42px}
 .platform .course-art,.profile-hero.platform .profile-art{background:#eee7f7;color:#8e76ac}
+.frontend .course-art,.profile-hero.frontend .profile-art{background:#e3eef7;color:#4b82b0}
 .course-art span:nth-child(2),.profile-art span:nth-child(2){font-size:65%;transform:translateY(-22px)}
 .catalog-card h2{font-size:24px;letter-spacing:-.04em;margin:11px 0}
 .catalog-card p{font-size:13px;line-height:1.7;color:var(--muted);flex:1}
@@ -27,6 +28,7 @@
 .chapter-list{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
 .chapter-row{display:flex;align-items:center;gap:18px;padding:19px 22px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:13px}
 .chapter-row:last-child{border-bottom:0}.chapter-row:hover{background:var(--bg)}.chapter-icon{color:#9cb18e}.chapter-name{flex:1;font-weight:700}
-.dark .course-art,.dark .profile-art{background:#273c31;color:#9acba6}.dark .platform .course-art,.dark .profile-hero.platform .profile-art{background:#393246;color:#c6aedb}
+.dark .course-art,.dark .profile-art{background:#273c31;color:#9acba6}.dark .platform .course-art,.dark .profile-hero.platform .profile-art{background:#393246;color:#c6aedb}.dark .frontend .course-art,.dark .profile-hero.frontend .profile-art{background:#263948;color:#91c3eb}
+@media(max-width:960px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.catalog{padding:40px 18px 70px}.catalog-intro{margin-bottom:45px}.catalog-grid,.profile-hero{grid-template-columns:1fr}.profile-hero{padding:25px;gap:20px}.profile-art{height:130px;font-size:45px}.profile-stats{grid-template-columns:1fr;gap:10px;margin-bottom:40px}.chapter-row{gap:10px;padding:17px 12px}.chapter-count{font-size:9px}.top-center{display:none}}
 @media(prefers-reduced-motion:reduce){.catalog-card{transition:none}}

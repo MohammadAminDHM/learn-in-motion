@@ -2,6 +2,10 @@ const platformPhases = Object.keys(platformKnowledge.phase_prerequisites).map(ph
   name: phase.replace(/^P\d /, ''),
   lessons: platformKnowledge.topics.filter(topic => topic.phase === phase)
 }));
+const frontendChapters = frontendKnowledge.chapters.map(chapter => ({
+  name: chapter,
+  lessons: frontendKnowledge.topics.filter(topic => topic.chapter === chapter)
+}));
 const courses = {
   backend: {
     name: 'Backend Engineering',
@@ -18,6 +22,14 @@ const courses = {
     chapters: platformPhases,
     storage: 'platform-completed-v1',
     accent: 'platform'
+  },
+  frontend: {
+    name: 'Frontend Engineering',
+    eyebrow: 'FUNDAMENTALS · 0 TO 100',
+    summary: 'Go from zero to production frontend in 5 clear steps: HTML & accessibility, CSS layouts, browser rendering, JavaScript & DOM state, and real-world performance.',
+    chapters: frontendChapters,
+    storage: 'frontend-completed-v1',
+    accent: 'frontend'
   }
 };
 
@@ -29,16 +41,17 @@ function progressFor(course) {
   } catch {
     completed = new Set();
   }
+  const prefix = course.accent === 'backend' ? '' : `${course.accent}-`;
   const total = course.chapters.reduce((sum, chapter) => sum + chapter.lessons.length, 0);
   const done = course.chapters.reduce((sum, chapter, ci) => sum + chapter.lessons.filter((_, li) =>
-    completed.has(`${course.accent === 'platform' ? 'platform-' : ''}${ci}-${li}`)).length, 0);
+    completed.has(`${prefix}${ci}-${li}`)).length, 0);
   return {done, total, percent: total ? Math.round(done / total * 100) : 0};
 }
 
-function courseCard(key, course) {
+function courseCard(key, course, index) {
   const p = progressFor(course);
   return `<a class="catalog-card ${course.accent}" href="?course=${key}">
-    <span class="card-number">0${key === 'backend' ? 1 : 2} / FIELD GUIDE</span>
+    <span class="card-number">${String(index + 1).padStart(2, '0')} / FIELD GUIDE</span>
     <span class="course-art" aria-hidden="true"><span>⬡</span><span>◇</span><span>▧</span></span>
     <span class="card-kicker">${course.eyebrow}</span><h2>${course.name}</h2>
     <p>${course.summary}</p><span class="card-meta">${course.chapters.length} CHAPTERS · ${p.total} LESSONS</span>
@@ -51,13 +64,14 @@ function renderCatalog() {
   const key = new URLSearchParams(location.search).get('course');
   const course = Object.hasOwn(courses, key) ? courses[key] : null;
   if (!course) {
+    const entries = Object.entries(courses);
     root.innerHTML = `<div class="catalog-intro"><span class="catalog-kicker">THE LEARNING LIBRARY / 01</span><h1>Learn how systems <em>move.</em></h1><p>Choose a field guide, explore the ideas, and build your understanding one step at a time.</p></div>
-      <div class="catalog-section"><span>YOUR COURSES</span><span>02 FIELD GUIDES</span></div>
-      <div class="catalog-grid">${Object.entries(courses).map(([id, item]) => courseCard(id, item)).join('')}</div>`;
+      <div class="catalog-section"><span>YOUR COURSES</span><span>${String(entries.length).padStart(2, '0')} FIELD GUIDES</span></div>
+      <div class="catalog-grid">${entries.map(([id, item], index) => courseCard(id, item, index)).join('')}</div>`;
     return;
   }
   const p = progressFor(course);
-  const lessonUrl = `course.html${key === 'platform' ? '?course=platform' : ''}`;
+  const lessonUrl = `course.html${key === 'backend' ? '' : `?course=${key}`}`;
   document.title = `${course.name} · In Motion`;
   root.innerHTML = `<a class="back-link" href="index.html">← All courses</a>
     <div class="profile-hero ${course.accent}"><div><span class="catalog-kicker">${course.eyebrow}</span><h1>${course.name}<br><em>in motion.</em></h1><p>${course.summary}</p><a class="start-course" href="${lessonUrl}">${p.done ? 'Open lessons' : 'Start learning'} <span>→</span></a></div><div class="profile-art" aria-hidden="true"><span>⬡</span><span>◇</span><span>▧</span></div></div>
