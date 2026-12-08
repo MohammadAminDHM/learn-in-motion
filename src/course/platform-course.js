@@ -1,5 +1,6 @@
 // The two courses share the same renderer, but retain separate progress and URLs.
-const isPlatformCourse = new URLSearchParams(location.search).get('course') === 'platform';
+const lessonCourse = new URLSearchParams(location.search).get('course');
+const isPlatformCourse = lessonCourse === 'platform';
 if (isPlatformCourse) {
   const colors = ['#c9a56b', '#4fa46c', '#8c69c0', '#df8c4e', '#528dc0', '#35a59a'];
   const phases = Object.keys(platformKnowledge.phase_prerequisites);
@@ -57,9 +58,23 @@ courseSwitch.className = 'course-switch';
 courseSwitch.href = isPlatformCourse ? 'index.html?course=platform' : 'index.html?course=backend';
 courseSwitch.textContent = '← Course overview';
 document.querySelector('.side-heading').after(courseSwitch);
-if (isPlatformCourse) {
-  const resources = document.createElement('div');
-  resources.className = 'platform-resources';
-  resources.innerHTML = '<strong>ORIGINAL RESOURCES</strong><a href="src/course/platform-roadmap.md">Full roadmap</a><a href="src/course/platform-tasks/beginner_first_task.md">Beginner lesson</a><a href="src/course/platform-tasks/beginner_first_task.fa.md">درس فارسی</a><a href="src/course/platform-tasks/beginner_exercise.md">Beginner exercise</a><a href="src/course/platform-tasks/beginner_quiz.json">Beginner quiz</a><a href="src/course/platform-tasks/intermediate_first_task.md">Intermediate lesson</a><a href="src/course/platform-tasks/intermediate_exercise.md">Intermediate exercise</a><a href="src/course/platform-tasks/intermediate_quiz.json">Intermediate quiz</a><a href="src/course/platform-tasks/experienced_first_task.md">Advanced lesson</a><a href="src/course/platform-tasks/experienced_exercise.md">Advanced exercise</a><a href="src/course/platform-tasks/experienced_quiz.json">Advanced quiz</a>';
-  courseSwitch.after(resources);
-}
+
+const contributors = {
+  backend: ['amirpvry'],
+  platform: ['MohammadAminDHM', 'AliSoltanAhmadi'],
+  frontend: ['Sajjaddi']
+};
+const courseContributors = Object.hasOwn(contributors, lessonCourse)
+  ? contributors[lessonCourse]
+  : contributors.backend;
+const credits = document.createElement('section');
+credits.className = 'course-contributors';
+credits.setAttribute('aria-labelledby', 'courseContributorsHeading');
+credits.innerHTML = `
+  <h2 id="courseContributorsHeading">Contributors</h2>
+  <ul>${courseContributors.map(username => `
+    <li><a href="https://github.com/${username}">
+      <img src="https://github.com/${username}.png?size=64" alt="" width="24" height="24">
+      <span>@${username}</span>
+    </a></li>`).join('')}</ul>`;
+courseSwitch.after(credits);

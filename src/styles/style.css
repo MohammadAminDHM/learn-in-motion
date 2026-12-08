@@ -873,9 +873,32 @@ body:not(.dark) .level-header.advanced, body:not(.dark) .level-advanced { color:
 #diagram .fail-mark { fill: var(--flow-failed); }
 .course-switch{display:block;margin:0 18px 12px;padding:10px 12px;border:1px solid var(--line, #d8cabb);border-radius:8px;color:inherit;font-size:11px;font-weight:700;text-decoration:none}
 .course-switch:hover,.course-switch:focus-visible{outline:2px solid #c9a56b;outline-offset:2px}
-.platform-resources{display:flex;flex-wrap:wrap;gap:8px;margin:0 18px 14px;font-size:10px}
-.platform-resources strong{width:100%;opacity:.65}
-.platform-resources a{color:inherit;text-underline-offset:3px}
+.course-contributors {
+  margin: 0 18px 14px;
+}
+.course-contributors h2 {
+  margin: 0 0 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.course-contributors ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.course-contributors a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: inherit;
+  font-size: 11px;
+  text-underline-offset: 3px;
+}
+.course-contributors img {
+  flex: none;
+  border-radius: 50%;
+}
 .site-owner {
   display: flex;
   flex-wrap: wrap;

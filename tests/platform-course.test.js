@@ -13,7 +13,7 @@ test('platform curriculum covers every source topic in its original phase', () =
   };
   const context = vm.createContext({
     URLSearchParams, location: {search: '?course=platform', pathname: '/'},
-    document: {querySelector: selector => elements[selector], createElement: () => ({after(){}})}
+    document: {querySelector: selector => elements[selector], createElement: () => ({after(){}, setAttribute(){}})}
   });
   vm.runInContext('const curriculum = []; const sceneProfiles = {}; const sceneFailureTargets = {}; const componentDescriptions = {};', context);
   vm.runInContext(fs.readFileSync('src/course/platform-data.js', 'utf8'), context);
