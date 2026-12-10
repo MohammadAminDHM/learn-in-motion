@@ -43,18 +43,31 @@ const sceneProfiles={
 'Design a Chat System':['chain','SENDER:browser','GATEWAY:shield','MESSAGE:cylinder','DELIVERY:queue','RECIPIENT:browser']
 };
 const scenePatterns={
-chain:{points:[[125,266],[305,266],[485,266],[665,266],[845,266]],edges:[[0,1],[1,2],[2,3],[3,4]]},
-fan:{points:[[120,266],[350,266],[650,115],[650,266],[650,417]],edges:[[0,1],[1,2],[1,3],[1,4]]},
-fork:{points:[[125,266],[345,266],[610,130],[610,385],[855,266]],edges:[[0,1],[1,2],[1,3],[2,4],[3,4]]},
-hub:{points:[[125,266],[345,266],[555,266],[815,135],[815,385]],edges:[[0,1],[1,2],[2,3],[2,4]]},
-loop:{points:[[155,295],[365,150],[610,150],[825,295],[500,385]],edges:[[0,1],[1,2],[2,3],[3,4],[4,0]]}
+ chain:{points:[[125,266],[305,266],[485,266],[665,266],[845,266]],edges:[[0,1],[1,2],[2,3],[3,4]]},
+ fan:{points:[[120,266],[350,266],[650,115],[650,266],[650,417]],edges:[[0,1],[1,2],[1,3],[1,4]]},
+ fork:{points:[[125,266],[345,266],[610,130],[610,385],[855,266]],edges:[[0,1],[1,2],[1,3],[2,4],[3,4]]},
+ hub:{points:[[125,266],[345,266],[555,266],[815,135],[815,385]],edges:[[0,1],[1,2],[2,3],[2,4]]},
+ loop:{points:[[155,295],[365,150],[610,150],[825,295],[500,385]],edges:[[0,1],[1,2],[2,3],[3,4],[4,0]]},
+ gpuPackage:{points:[[500,265],[500,90],[825,265],[500,435],[175,265]],edges:[[0,1],[0,2],[0,3],[0,4]]},
+ gpuTimeline:{points:[[115,175],[305,355],[500,175],[695,355],[885,175]],edges:[[0,1],[1,2],[2,3],[3,4]]},
+ gpuDispatch:{points:[[130,265],[365,125],[365,405],[640,125],[640,405]],edges:[[0,1],[0,2],[1,3],[2,4]]},
+ gpuTiles:{points:[[115,265],[325,125],[325,405],[590,265],[865,265]],edges:[[0,1],[0,2],[1,3],[2,3],[3,4]]},
+ gpuGrid:{points:[[130,265],[345,120],[345,410],[605,265],[870,265]],edges:[[0,1],[0,2],[1,3],[2,3],[3,4]]},
+ gpuWarp:{points:[[120,265],[350,265],[590,125],[590,405],[870,265]],edges:[[0,1],[1,2],[1,3],[2,4],[3,4]]},
+ gpuOnChip:{points:[[120,265],[370,100],[370,265],[370,430],[855,265]],edges:[[0,1],[0,2],[0,3],[1,4],[2,4],[3,4]]},
+ gpuMemoryPath:{points:[[115,265],[310,150],[500,265],[700,380],[885,265]],edges:[[0,1],[1,2],[2,3],[3,4],[2,4]]},
+  gpuCapabilityMap:{points:[[125,140],[365,140],[125,395],[365,395],[850,265]],edges:[[0,1],[2,3],[1,4],[3,4]]},
+  gpuRuntimeGate:{points:[[120,265],[340,120],[340,410],[610,265],[870,265]],edges:[[0,1],[0,2],[1,3],[2,3],[3,4]]},
+   gpuInferenceEcosystem:{kind:'gpuInferenceEcosystem',points:[[130,120],[380,120],[630,120],[870,120],[500,245],[260,385],[740,385],[500,500]],edges:[[0,4],[1,4],[2,4],[3,4],[4,5],[4,6],[5,7],[6,7]]},
+ gpuBottleneck:{points:[[120,265],[340,265],[580,120],[580,410],[865,265]],edges:[[0,1],[1,2],[1,3],[2,4],[3,4]]},
+ gpuRoofline:{points:[[130,410],[340,285],[560,180],[770,180],[870,410]],edges:[[0,1],[1,2],[2,3],[3,4],[1,4]]}
 };
 const platformScenePoints={
   'p4-llmops-rag':[[125,300],[310,180],[505,150],[690,285],[865,200]],
   'p4-llmops-vllm':[[125,300],[300,210],[485,120],[670,210],[865,300]],
   'p2-mlops-dvc':[[125,170],[310,290],[500,180],[690,155],[865,285]]
 };
-function sceneProfileLayout(lesson){const profile=sceneProfiles[lesson.title];if(!profile)return null;const pattern=scenePatterns[profile[0]],points=platformScenePoints[lesson.platformTopic?.topic_id]||(lesson.platformTopic&&profile[0]==='chain'?[[125,280],[305,180],[485,290],[665,180],[845,280]]:pattern.points),nodes=profile.slice(1).map((value,i)=>{const [label,shape]=value.split(':'),[x,y]=points[i];return [label.toLowerCase().replace(/[^a-z0-9]+/g,'-'),x,y,shape,label]});return {kind:profile[0],nodes,edges:pattern.edges.map(([a,b])=>[nodes[a][0],nodes[b][0]]),fallback:['Load Balancing','Stateless Services','Redundancy & Failover','Content Delivery Networks'].includes(lesson.title)}}
+function sceneProfileLayout(lesson){const profile=sceneProfiles[lesson.title];if(!profile)return null;const pattern=scenePatterns[profile[0]],points=platformScenePoints[lesson.platformTopic?.topic_id]||(lesson.platformTopic&&profile[0]==='chain'?[[125,280],[305,180],[485,290],[665,180],[845,280]]:pattern.points),nodes=profile.slice(1).map((value,i)=>{const [label,shape]=value.split(':'),[x,y]=points[i];return [label.toLowerCase().replace(/[^a-z0-9]+/g,'-'),x,y,shape,label]});return {kind:pattern.kind||profile[0],nodes,edges:pattern.edges.map(([a,b])=>[nodes[a][0],nodes[b][0]]),fallback:['Load Balancing','Stateless Services','Redundancy & Failover','Content Delivery Networks'].includes(lesson.title)}}
 const sceneFailureTargets={
 'HTTP Methods, Status Codes & Headers':3,'Runtime & Event Loop':1,'API Contracts & OpenAPI':1,'REST, RPC & GraphQL':2,'Validation & Error Design':0,'Idempotency & Duplicate Requests':3,
 'Vertical vs Horizontal Scaling':2,'Load Balancing':2,'Stateless Services':2,'Caching':2,'Content Delivery Networks':2,
