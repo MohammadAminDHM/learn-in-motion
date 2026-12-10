@@ -1,12 +1,14 @@
-# Backend, In Motion
+# Learn, In Motion
 
-An interactive, English language guide to backend concepts, from fundamentals to whole systems. Each lesson advances one step at a time through an animated system diagram.
+An interactive library of English-language engineering field guides. Backend Engineering covers fundamentals through whole systems; Platform Engineering and Frontend Engineering have independent curricula, and GPU Infrastructure is its own focused course. Each lesson advances one step at a time through an animated system diagram.
 
 **Live site:** https://backend-in-motion.vercel.app/
 
 ## What is inside
 
-- 54 lessons across 10 chapters, with beginner, intermediate, and advanced labels
+- Backend Engineering: 54 lessons across 10 chapters
+- GPU Infrastructure: a standalone six-chapter, thirteen-lesson course with separate progress, GPU-specific diagrams, learning objectives, glossary, references, and a quick knowledge check per lesson
+- Platform Engineering and Frontend Engineering: independent courses with separate progress
 - Step-by-step isometric diagrams and concise explanations
 - Interactive traffic, failure, replay, and pause controls
 - Rearrange diagram components with a mouse, touch, or keyboard, and reset their positions

@@ -6,6 +6,10 @@ const frontendChapters = frontendKnowledge.chapters.map(chapter => ({
   name: chapter,
   lessons: frontendKnowledge.topics.filter(topic => topic.chapter === chapter)
 }));
+const gpuChapters = gpuKnowledge.chapters.map(chapter => ({
+  name: chapter,
+  lessons: gpuKnowledge.topics.filter(topic => topic.chapter === chapter)
+}));
 const courses = {
   backend: {
     name: 'Backend Engineering',
@@ -30,6 +34,14 @@ const courses = {
     chapters: frontendChapters,
     storage: 'frontend-completed-v1',
     accent: 'frontend'
+  },
+  gpu: {
+    name: 'GPU Infrastructure',
+    eyebrow: 'ACCELERATORS · SCHEDULING · RECOVERY',
+    summary: 'Build a mental model of NVIDIA GPU architecture, compute execution, memory, compatibility, and performance limits.',
+    chapters: gpuChapters,
+    storage: 'gpu-completed-v1',
+    accent: 'gpu'
   }
 };
 
