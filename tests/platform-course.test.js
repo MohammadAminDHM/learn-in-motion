@@ -47,3 +47,8 @@ test('platform curriculum covers every source topic in its original phase', () =
     assert.notEqual(shapes[0], shapes[1], `${first} and ${second} need distinct silhouettes`);
   }
 });
+
+test('GPU Infrastructure credits MohammadAminDHM as its GitHub contributor', () => {
+  const source = fs.readFileSync('src/course/platform-course.js', 'utf8');
+  assert.match(source, /gpu:\s*\['MohammadAminDHM'\]/);
+});

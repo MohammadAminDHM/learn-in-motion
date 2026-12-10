@@ -62,7 +62,8 @@ document.querySelector('.side-heading').after(courseSwitch);
 const contributors = {
   backend: ['amirpvry'],
   platform: ['MohammadAminDHM', 'AliSoltanAhmadi'],
-  frontend: ['Sajjaddi']
+  frontend: ['Sajjaddi'],
+  gpu: ['MohammadAminDHM']
 };
 const courseContributors = Object.hasOwn(contributors, lessonCourse)
   ? contributors[lessonCourse]
@@ -77,4 +78,4 @@ credits.innerHTML = `
       <img src="https://github.com/${username}.png?size=64" alt="" width="24" height="24">
       <span>@${username}</span>
     </a></li>`).join('')}</ul>`;
-courseSwitch.after(credits);
+if (courseContributors.length) courseSwitch.after(credits);

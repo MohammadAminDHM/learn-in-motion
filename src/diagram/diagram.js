@@ -81,7 +81,7 @@ const componentDetails = {
 'High-Level & Low-Level Design': {'requirements':'Describe the needs and constraints of the system.','system':'Represents the high-level system boundary.','api':'Defines how clients or components interact.','data':'Represents storage and data-model choices.','failures':'Represent failure cases the design must address.'},
 'Design a URL Shortener': {'creator':'Submits a URL to shorten.','api':'Accepts creation and redirect requests.','code':'Identifies the shortened URL.','mapping':'Stores the relationship between a code and its destination.','redirect':'Sends a visitor to the stored destination.'},
 'Design a News Feed': {'author':'Creates content for the feed.','post':'Stores a published item.','fan-out':'Distributes or prepares posts for readers.','feed':'Represents the ordered collection shown to a reader.','reader':'Requests and views the feed.'},
-'Design a Chat System': {'sender':'Creates and sends a message.','gateway':'Accepts connections and routes messages.','message':'Represents the stored message.','delivery':'Tracks or queues delivery to the recipient.','recipient':'Receives the message.'}
+ 'Design a Chat System': {'sender':'Creates and sends a message.','gateway':'Accepts connections and routes messages.','message':'Represents the stored message.','delivery':'Tracks or queues delivery to the recipient.','recipient':'Receives the message.'}
 };
 function componentDescription(lessonTitle, componentId) {
   const descriptions = Object.hasOwn(componentDescriptions, lessonTitle) ? componentDescriptions[lessonTitle] :
@@ -92,7 +92,31 @@ function componentDescription(lessonTitle, componentId) {
 }
 function tint(hex,amount){const h=hex.replace('#','');const n=parseInt(h,16);const f=v=>Math.max(0,Math.min(255,Math.round(v+(amount>0?(255-v)*amount:v*amount))));const a=f(n>>16),b=f((n>>8)&255),c=f(n&255);return '#'+[a,b,c].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function groundSvg(){return `<ellipse class="iso-ground" cx="0" cy="51" rx="62" ry="15" fill="var(--diagram-ground-shadow)" stroke="none"/>`}
-function shapeSvg(shape,color){const light=tint(color,.24),dark=tint(color,-.18),side=tint(color,-.32);switch(shape){
+function gpuShapeSvg(shape,color){
+ const light=tint(color,.24),dark=tint(color,-.2),line='#34463c';
+ const rectGrid=(cols,rows,x,y,w,h,gap)=>Array.from({length:cols*rows},(_,i)=>`<rect x="${x+(i%cols)*(w+gap)}" y="${y+Math.floor(i/cols)*(h+gap)}" width="${w}" height="${h}" rx="1.5"/>`).join('');
+ switch(shape){
+  case 'gpu-package':return gpuShapeSvg('gpu-die',color);
+  case 'gpu-card':return `<g stroke="${line}" stroke-width="2"><path d="M-56 -37 Q-56 -45 -48 -45 H40 Q49 -45 49 -36 V28 Q49 37 40 37 H-48 Q-56 37 -56 29Z" fill="${color}"/><path d="M-46 -35 H-6 V27 H-46Z" fill="${light}"/><circle cx="20" cy="-4" r="22" fill="${dark}"/><circle cx="20" cy="-4" r="15" fill="${light}"/><circle cx="20" cy="-4" r="4" fill="${color}"/><path d="M20 -19V-8 M33 -4H25 M20 11V0 M7 -4H15 M-48 45 H35 M-34 37 V48 M-22 37 V48 M-10 37 V48 M2 37 V48" fill="none"/><path d="M-42 -22 H-12 M-42 -12 H-12 M-42 -2 H-12 M-42 8 H-12" fill="none" opacity=".7"/></g>`;
+  case 'gpu-die':return `<g stroke="${line}" stroke-width="2" fill="${color}"><rect x="-37" y="-37" width="74" height="74" rx="7"/><rect x="-25" y="-25" width="50" height="50" rx="4" fill="${light}"/><rect x="-14" y="-14" width="28" height="28" rx="3" fill="${dark}"/>${[-25,-10,5,20].map(v=>`<path d="M${v} -48V-37 M${v} 37V48 M-48 ${v}H-37 M37 ${v}H48"/>`).join('')}</g>`;
+  case 'gpu-sm':return `<g fill="${light}" stroke="${line}" stroke-width="1.6"><path d="M-48 -34Q-48 -42 -40 -42H40Q48 -42 48 -34V34Q48 42 40 42H-40Q-48 42 -48 34Z" fill="${color}"/>${rectGrid(3,2,-30,-24,15,14,7)}<rect x="17" y="-22" width="13" height="44" rx="3" fill="${dark}"/><path d="M-27 25H-4 M3 25H10" fill="none"/></g>`;
+  case 'gpu-memory':return `<g stroke="${line}" stroke-width="1.6">${[-35,0,35].map(x=>`<g transform="translate(${x} 0)"><path d="M-14 -31V24Q0 32 14 24V-31Z" fill="${dark}"/><ellipse cy="-31" rx="14" ry="6" fill="${light}"/><path d="M-14 -17Q0 -8 14 -17 M-14 -3Q0 6 14 -3 M-14 11Q0 20 14 11" fill="none"/></g>`).join('')}</g>`;
+  case 'gpu-bandwidth':return `<g fill="none" stroke="${line}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-47 -24H31 M-47 0H31 M-47 24H31"/><path d="M20 -34L39 -24L20 -14 M20 -10L39 0L20 10 M20 14L39 24L20 34" fill="${light}"/></g><path d="M-54 -39H-40V39H-54Z M45 -39H59V39H45Z" fill="${color}" stroke="${line}" stroke-width="2"/>`;
+  case 'gpu-cuda-core':return `<g stroke="${line}" stroke-width="2"><path d="M-31 -35H31L44 -22V25L31 38H-31L-44 25V-22Z" fill="${color}"/><rect x="-24" y="-20" width="48" height="40" rx="4" fill="${light}"/><path d="M-13 -9H13 M0 -17V-1 M-13 10H13 M0 1V19" fill="none" stroke-width="3"/><circle cx="0" cy="0" r="7" fill="${dark}"/></g>`;
+  case 'gpu-tensor-core':return `<g stroke="${line}" stroke-width="1.6"><path d="M-44 -35H14V23H-44Z" fill="${light}"/>${rectGrid(3,3,-36,-27,12,12,4)}<path d="M21 -22H43V-12H21Z M21 -3H43V7H21Z M21 16H43V26H21Z" fill="${color}"/><path d="M16 -6L-10 24 M-22 20L-15 27L-8 20" fill="none" stroke-width="3"/></g>`;
+  case 'gpu-thread':return `<g stroke="${line}" stroke-width="2"><rect x="-32" y="-32" width="64" height="64" rx="8" fill="${color}"/><rect x="-20" y="-20" width="40" height="40" rx="4" fill="${light}"/><circle cx="-9" cy="-8" r="4" fill="${dark}"/><circle cx="9" cy="-8" r="4" fill="${dark}"/><path d="M-12 10H12 M-7 17H7" fill="none" stroke-width="3"/></g>`;
+  case 'gpu-warp':return `<g fill="${light}" stroke="${line}" stroke-width="1.2"><path d="M-48 -32Q-48 -40 -40 -40H40Q48 -40 48 -32V32Q48 40 40 40H-40Q-48 40 -48 32Z" fill="${dark}"/>${rectGrid(8,4,-38,-29,7,9,2.2)}<path d="M-35 47H34 M25 40L35 47L25 54" fill="none" stroke-width="2.5"/></g>`;
+  case 'gpu-registers':return `<g stroke="${line}" stroke-width="1.5"><rect x="-44" y="-37" width="88" height="74" rx="6" fill="${color}"/>${rectGrid(4,4,-34,-27,13,12,5)}<path d="M-49 -22H-43 M-49 -4H-43 M-49 14H-43 M45 -22H51 M45 -4H51 M45 14H51" fill="none" stroke-width="3"/></g>`;
+  case 'gpu-cache':return `<g stroke="${line}" stroke-width="2"><path d="M-48 -31H48V-10H-48Z" fill="${dark}"/><path d="M-40 -5H40V16H-40Z" fill="${color}"/><path d="M-31 21H31V39H-31Z" fill="${light}"/><path d="M-37 -21H37 M-30 5H30 M-21 30H21" fill="none" stroke-width="2"/></g>`;
+  case 'gpu-shared-memory':return `<g stroke="${line}" stroke-width="1.5"><path d="M-44 -35H44V35H-44Z" fill="${color}"/>${rectGrid(4,4,-35,-26,13,11,4)}</g>`;
+  case 'gpu-grid':return `<g stroke="${line}" stroke-width="1.6">${Array.from({length:6},(_,i)=>{const x=-39+(i%3)*28,y=-25+Math.floor(i/3)*34;return `<path d="M${x} ${y}l14 -7l14 7l-14 7Z" fill="${light}"/><path d="M${x} ${y}v19l14 8V7Z" fill="${color}"/><path d="M${x+28} ${y}v19l-14 8V7Z" fill="${dark}"/>`}).join('')}</g>`;
+  case 'gpu-compile':return `<g stroke="${line}" stroke-width="1.7"><path d="M-48 -35H6L20 -21V34H-48Z" fill="${light}"/><path d="M6 -35V-21H20" fill="${color}"/><path d="M-36 -12H6 M-36 0H1 M-36 12H4 M-36 24H-10" fill="none" stroke-width="2.5"/><rect x="22" y="-3" width="36" height="36" rx="5" fill="${color}"/><path d="M30 5H50V25H30Z M26 -11V-3 M37 -11V-3 M48 -11V-3" fill="none"/></g>`;
+  case 'gpu-cc':return `<g stroke="${line}" stroke-width="2"><path d="M-38 -30L-22 -42H24L40 -30V30L24 42H-22L-38 30Z" fill="${color}"/><path d="M-23 -23H23V23H-23Z" fill="${light}"/><circle cx="0" cy="0" r="15" fill="${dark}"/><path d="M-9 2Q-9 -9 0 -9Q9 -9 9 0Q9 9 0 9H-4 M-5 16H5" fill="none" stroke-width="3"/></g>`;
+  case 'gpu-roofline':return `<g fill="none" stroke="${line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-43 34V-36 M-43 34H46"/><path d="M-34 27L-1 -12L18 -28H42" stroke="${color}" stroke-width="5"/><path d="M-1 -12V34 M18 -28V34" stroke-dasharray="3 5" stroke-width="1.5" opacity=".7"/></g><circle cx="-1" cy="-12" r="5" fill="${dark}"/>`;
+  default:return null;
+ }
+}
+function shapeSvg(shape,color){const gpuShape=gpuShapeSvg(shape,color);if(gpuShape)return gpuShape;const light=tint(color,.24),dark=tint(color,-.18),side=tint(color,-.32);switch(shape){
  case 'platform-prompts':return `<path d="M-56 -25 Q-58 -34 -49 -39 L-17 -55 Q-9 -59 -2 -54 L5 -49 Q0 -38 2 -22 L5 15 Q6 23 -2 27 L-36 44 Q-44 48 -51 44 L-56 41 Q-51 30 -54 13Z" fill="${dark}"/><path d="M-49 -35 L-17 -51 Q-9 -55 -10 -46 Q-13 -32 -11 -17 L-8 15 Q-7 21 -14 25 L-47 42 Q-55 46 -54 38 Q-51 27 -53 12 L-56 -25 Q-57 -31 -49 -35Z" fill="${light}"/><g transform="translate(0 -13)"><path d="M-18 -6 Q-20 -15 -11 -20 L21 -36 Q29 -40 36 -35 L43 -30 Q38 -19 40 -3 L43 34 Q44 42 36 46 L2 63 Q-6 67 -13 63 L-18 60 Q-13 49 -16 32Z" fill="${dark}"/><path d="M-11 -16 L21 -32 Q29 -36 28 -27 Q25 -13 27 2 L30 34 Q31 40 24 44 L-9 61 Q-17 65 -16 57 Q-13 46 -15 31 L-18 -6 Q-19 -12 -11 -16Z" fill="${color}"/></g>`;
  case 'platform-model-server':return `<path d="M-56 19 Q-56 7 -40 0 Q0 -17 40 0 Q56 7 56 19 V29 Q56 43 36 49 Q0 60 -36 49 Q-56 43 -56 29Z" fill="${dark}"/><path d="M-56 19 Q-56 31 -36 37 Q0 48 36 37 Q56 31 56 19 V29 Q56 43 36 49 Q0 60 -36 49 Q-56 43 -56 29Z" fill="${color}"/><ellipse cx="0" cy="19" rx="56" ry="22" fill="${light}"/><path d="M-39 5 Q-42 -18 -27 -40 Q-18 -54 0 -58 Q18 -54 27 -40 Q42 -18 39 5 Q37 21 0 27 Q-37 21 -39 5Z" fill="${dark}"/><path d="M-35 1 Q-37 -20 -23 -39 Q-15 -50 0 -54 Q15 -50 23 -39 Q37 -20 35 1 Q33 15 0 21 Q-33 15 -35 1Z" fill="${color}"/><path d="M-23 -39 Q-15 -50 0 -54 Q15 -50 23 -39 Q11 -43 0 -42 Q-11 -43 -23 -39Z" fill="${light}" stroke="none"/>`;
  case 'platform-tokens':return `<path d="M-59 23 V34 Q-59 44 -39 47 Q-19 44 -19 34 V23Z" fill="${dark}"/><ellipse cx="-39" cy="23" rx="20" ry="11" fill="${light}"/><path d="M-12 5 V18 Q-12 29 10 32 Q32 29 32 18 V5Z" fill="${dark}"/><ellipse cx="10" cy="5" rx="22" ry="12" fill="${light}"/><path d="M24 -20 V-7 Q24 4 44 7 Q64 4 64 -7 V-20Z" fill="${dark}"/><ellipse cx="44" cy="-20" rx="20" ry="11" fill="${light}"/>`;
@@ -156,11 +180,56 @@ function flowLink({ id, from, to, path, state = 'muted', className, load = 0, st
   ).join('');
   return `<g class="flow-link" data-edge-from="${from}" data-edge-to="${to}">${line}${packets}</g>`;
 }
+function gpuRooflineMarkup(lesson, step, scenario, layout) {
+  const nodes = layout.nodes;
+  const positions = [[510, 350], [350, 315], [670, 175], [790, 175], [510, 266]];
+  const visibleCount = Math.min(nodes.length, step + 1);
+  const failedNode = scenario || step === 5 ? nodes[4][0] : null;
+  const xTicks = [[190, '0.1'], [350, '1'], [510, '10'], [670, '100'], [830, '1,000']];
+  const yTicks = [[385, '0.1'], [315, '1'], [245, '10'], [175, '100'], [105, '1,000']];
+  let out = `<defs>${diagramShadow('nodeShadow')}</defs>
+    <g class="gpu-roofline-chart" role="group" aria-label="Illustrative Roofline plot on logarithmic axes. Performance in TFLOP per second versus arithmetic intensity in FLOP per byte. The bandwidth ceiling assumes 1 terabyte per second and the compute ceiling assumes 100 teraflops per second.">
+      <title>Illustrative GPU Roofline model</title>
+      <desc>Logarithmic axes show a bandwidth-limited sloped ceiling, a 100 TFLOP per second compute ceiling, a ridge point at 100 FLOP per byte, and a measured kernel at 10 FLOP per byte and 5 TFLOP per second.</desc>
+      <text class="roofline-title" x="510" y="62" text-anchor="middle">ILLUSTRATIVE ROOFLINE · LOG SCALES</text>`;
+  xTicks.forEach(([x, label]) => {
+    out += `<path class="roofline-grid" d="M${x} 105V385"/><text class="roofline-tick" x="${x}" y="404" text-anchor="middle">${label}</text>`;
+  });
+  yTicks.forEach(([y, label]) => {
+    out += `<path class="roofline-grid" d="M190 ${y}H830"/><text class="roofline-tick" x="177" y="${y + 4}" text-anchor="end">${label}</text>`;
+  });
+  out += `<path class="roofline-axis" d="M190 105V385H830"/>
+      <text class="roofline-axis-label" x="510" y="437" text-anchor="middle">Arithmetic intensity (FLOP/byte)</text>
+      <text class="roofline-axis-label" transform="translate(83 245) rotate(-90)" text-anchor="middle">Performance (TFLOP/s)</text>
+      <path class="roofline-series roofline-bandwidth${step >= 1 && step <= 2 ? ' edge-active' : ''}" data-series="bandwidth-roof" d="M190 385L670 175"/>
+      <path class="roofline-series roofline-compute${step >= 3 ? ' edge-active' : ''}" data-series="compute-roof" d="M670 175H830"/>
+      <path class="roofline-guide" d="M510 266V385"/>
+      <circle class="roofline-series roofline-measured${step >= 4 ? ' is-active' : ''}" data-series="measured-kernel" data-intensity="10 FLOP/byte" data-throughput="5 TFLOP/s" cx="510" cy="266" r="7"/>
+      <text class="roofline-note" x="510" y="91" text-anchor="middle">1 TB/s bandwidth · 100 TFLOP/s peak compute</text>
+      <text class="roofline-line-label" x="365" y="276">BANDWIDTH-LIMITED</text>
+      <text class="roofline-line-label" x="752" y="157" text-anchor="middle">COMPUTE CEILING</text>`;
+  nodes.forEach((node, index) => {
+    const [id, , , , label] = node;
+    const [x, y] = positions[index];
+    const upcoming = index >= visibleCount;
+    const failed = id === failedNode;
+    const active = !upcoming && (index === Math.min(step, nodes.length - 1) || failed);
+    const width = Math.max(64, label.length * 7.2 + 18);
+    const markerClass = failed ? 'node-failed' : active ? 'node-hot' : '';
+    out += `<g class="diagram-node roofline-node${upcoming ? ' scene-upcoming' : ''} ${markerClass}" data-inspect="${id}" data-layout-node="${id}" transform="translate(${x} ${y})"${upcoming ? ' aria-hidden="true"' : ` tabindex="0" role="button" aria-label="Inspect ${svgEscape(label)}"`}>
+      <circle class="roofline-marker${failed ? ' is-failed' : ''}" cx="0" cy="0" r="${index === 4 ? 8 : 5}"/>
+      <g class="node-badge diagram-label"><rect x="${-width / 2}" y="12" width="${width}" height="20" rx="10"/><text class="node-label" x="0" y="26" text-anchor="middle">${svgEscape(label)}</text></g>
+    </g>`;
+  });
+  out += '</g>';
+  return {html: out, nodes: nodes.slice(0, visibleCount), layout, failedNode};
+}
 function diagramMarkup(lesson,step,scenario,load){
-if(lesson.title==='Back-of-the-Envelope Math')return mathScene(lesson,step,scenario,load);
-if(lesson.title==='CI/CD & Deployments')return deployScene(lesson,step,scenario,load);
-const layout=sceneProfileLayout(lesson)||diagramLayouts[lesson.categoryIndex],palette=['#dcefe2','#d9e7fa','#f8d9ed','#d7efd9','#e6dcf8','#ffe2bf','#f5d6de','#dce9f7','#d3eee8','#f3e8ba','#dce5f4'];
-const nodes=layout.nodes,edges=layout.edges,progress=step/Math.max(1,lesson.steps.length-1);
+ if(lesson.title==='Back-of-the-Envelope Math')return mathScene(lesson,step,scenario,load);
+ if(lesson.title==='CI/CD & Deployments')return deployScene(lesson,step,scenario,load);
+ const layout=sceneProfileLayout(lesson)||diagramLayouts[lesson.categoryIndex],palette=['#dcefe2','#d9e7fa','#f8d9ed','#d7efd9','#e6dcf8','#ffe2bf','#f5d6de','#dce9f7','#d3eee8','#f3e8ba','#dce5f4'];
+ if(layout.kind==='gpuRoofline')return gpuRooflineMarkup(lesson,step,scenario,layout);
+ const nodes=layout.nodes,edges=layout.edges,progress=step/Math.max(1,lesson.steps.length-1);
 const visibleCount=lesson.platformTopic&&scenario?nodes.length:Math.min(nodes.length,step+1);
 const journeyReveal=[['client'],['client','dns','edge'],['client','dns','edge','app'],['client','dns','edge','app','cache'],['client','dns','edge','app','cache','db'],['client','dns','edge','app','cache','db'],['client','dns','edge','app','cache','db','jobs'],['client','dns','edge','app','cache','db','jobs']];
 const visibleIds=new Set(layout.kind==='journey'&&lesson.title==='How a Request Travels'?journeyReveal[Math.min(step,7)]:nodes.slice(0,visibleCount).map(n=>n[0]));
@@ -174,9 +243,19 @@ if(failureActive&&failedNode){const target=availableEdges.find(({edge})=>edge[1]
 const activeEdge=activeIndex>=0?edges[activeIndex]:null;
 const alternate=failureActive&&layout.fallback&&activeEdge?availableEdges.find(({edge,i})=>i!==activeIndex&&edge[0]===activeEdge[0]&&edge[1]!==failedNode)?.i:-1;
 const effectiveEdge=alternate>=0?alternate:activeIndex;
-let out=`<defs>${diagramShadow('nodeShadow')}${flowMarkers()}</defs>`;
-const nodeMap=new Map(nodes.map(n=>[n[0],n]));
-availableEdges.forEach(({edge, i}) => {
+ let out=`<defs>${diagramShadow('nodeShadow')}${flowMarkers()}</defs>`;
+ const nodeMap=new Map(nodes.map(n=>[n[0],n]));
+ if(layout.kind.startsWith('gpu')){
+   edges.filter(([from,to])=>!visibleIds.has(from)||!visibleIds.has(to)).forEach(([from,to],i)=>{
+     const a=nodeMap.get(from),b=nodeMap.get(to);
+     out+=`<path class="scene-upcoming-edge" d="M${a[1]} ${a[2]}L${b[1]} ${b[2]}" aria-hidden="true"/>`;
+   });
+   nodes.filter(node=>!visibleIds.has(node[0])).forEach(([id,x,y,shape,label])=>{
+     const caption=svgEscape(label),labelY=shape==='browser'||shape==='people'?86:shape==='cylinder'?10:24,labelWidth=Math.max(58,label.length*7.5+22);
+     out+=`<g class="diagram-node scene-upcoming" aria-hidden="true" transform="translate(${x} ${y})"><g class="shape" stroke="var(--diagram-outline)" stroke-width="2.5" stroke-linejoin="round">${shapeSvg(shape,tint(lesson.category.color,.72))}</g><g class="node-badge diagram-label"><rect x="${-labelWidth/2}" y="${labelY-14}" width="${labelWidth}" height="20" rx="10"/><text class="node-label" x="0" y="${labelY}" text-anchor="middle">${caption}</text></g></g>`;
+   });
+ }
+ availableEdges.forEach(({edge, i}) => {
   const [from, to] = edge;
   const a = nodeMap.get(from), b = nodeMap.get(to);
   const active = i === effectiveEdge && (!failureActive || alternate >= 0);
